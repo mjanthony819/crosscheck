@@ -155,9 +155,16 @@ st.markdown(
 
 if game is None:
     st.warning(
-        "This build has no API key configured, so the suspects cannot speak yet. "
-        "Paste a free Groq key in the sidebar, or set GROQ_API_KEY."
+        "This build has no key of its own, so the suspects cannot speak until one is supplied. "
+        "Paste a free Groq key from console.groq.com/keys and the case opens."
     )
+    with st.form("boot_key"):
+        boot = st.text_input("Groq API key", type="password", placeholder="gsk_...")
+        if st.form_submit_button("Open the case") and boot.strip():
+            st.session_state["byok"] = boot.strip()
+            new_game()
+            st.rerun()
+    st.caption("The key stays in this browser session and is sent only to Groq.")
     st.stop()
 
 flash = st.session_state.pop("flash", None)
